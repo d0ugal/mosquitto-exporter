@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.68](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.67...v0.2.68) (2026-12-01)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/rpc digest to 828f6ef ([#656](https://github.com/d0ugal/mosquitto-exporter/issues/656)) ([99c1f61](https://github.com/d0ugal/mosquitto-exporter/commit/99c1f612dc0d9e7497f63799c6bdf2d564bb0ebe))
+
 ## [0.2.67](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.66...v0.2.67) (2026-12-01)
 
 
