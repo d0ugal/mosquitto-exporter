@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.67](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.66...v0.2.67) (2026-12-01)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 828f6ef ([#655](https://github.com/d0ugal/mosquitto-exporter/issues/655)) ([ce507df](https://github.com/d0ugal/mosquitto-exporter/commit/ce507df1b10e0ac1b7c61c399aac667207b183c2))
+
 ## [0.2.66](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.65...v0.2.66) (2026-11-24)
 
 
