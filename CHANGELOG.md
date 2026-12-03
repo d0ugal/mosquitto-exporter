@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.69](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.68...v0.2.69) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 22e8acf ([#662](https://github.com/d0ugal/mosquitto-exporter/issues/662)) ([e7d4c12](https://github.com/d0ugal/mosquitto-exporter/commit/e7d4c12425a8a501b1d6839152a5b011f16e45f9))
+* Update google.golang.org/genproto/googleapis/api digest to 28d205f ([#659](https://github.com/d0ugal/mosquitto-exporter/issues/659)) ([09c6b25](https://github.com/d0ugal/mosquitto-exporter/commit/09c6b2516932da5e944451f8fea3d2d7c937a945))
+* Update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([#663](https://github.com/d0ugal/mosquitto-exporter/issues/663)) ([0582450](https://github.com/d0ugal/mosquitto-exporter/commit/0582450722b4cc00fc351718d94105ef943368a4))
+* Update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([#660](https://github.com/d0ugal/mosquitto-exporter/issues/660)) ([fe311eb](https://github.com/d0ugal/mosquitto-exporter/commit/fe311ebf98e0c213eb8ea9460b6065e82699a2cc))
+
 ## [0.2.68](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.67...v0.2.68) (2026-12-01)
 
 
