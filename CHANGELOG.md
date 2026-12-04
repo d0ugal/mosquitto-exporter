@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.70](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.69...v0.2.70) (2026-12-04)
+
+
+### Bug Fixes
+
+* Update opentelemetry-go monorepo to v1.48.0 ([#665](https://github.com/d0ugal/mosquitto-exporter/issues/665)) ([6270456](https://github.com/d0ugal/mosquitto-exporter/commit/62704561de9d7b8eddcfc5dddbb2d30f366ec653))
+
 ## [0.2.69](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.68...v0.2.69) (2026-12-03)
 
 
