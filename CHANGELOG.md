@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.71](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.70...v0.2.71) (2026-12-05)
+
+
+### Bug Fixes
+
+* Update module golang.org/x/crypto to v0.60.0 ([#668](https://github.com/d0ugal/mosquitto-exporter/issues/668)) ([2e48c75](https://github.com/d0ugal/mosquitto-exporter/commit/2e48c753b35447b008e6bd0f67e1b6fa91f23767))
+
 ## [0.2.70](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.69...v0.2.70) (2026-12-04)
 
 
