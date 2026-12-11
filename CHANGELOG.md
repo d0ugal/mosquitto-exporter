@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.72](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.71...v0.2.72) (2026-12-11)
+
+
+### Bug Fixes
+
+* Update go toolchain directive to v1.27.5 ([#678](https://github.com/d0ugal/mosquitto-exporter/issues/678)) ([52a4f1e](https://github.com/d0ugal/mosquitto-exporter/commit/52a4f1e4dd1e9c13804ea8aa69e35475bb7adfe6))
+* Update google.golang.org/genproto/googleapis/api digest to ec42e8b ([#675](https://github.com/d0ugal/mosquitto-exporter/issues/675)) ([a1b8f20](https://github.com/d0ugal/mosquitto-exporter/commit/a1b8f20ee5836680fc22dd06f409fc6c1908793f))
+* Update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([#676](https://github.com/d0ugal/mosquitto-exporter/issues/676)) ([8da9e6f](https://github.com/d0ugal/mosquitto-exporter/commit/8da9e6f5156c70928f6d98e155c8bd00100b0448))
+* Update module github.com/bytedance/sonic to v1.16.0 ([#672](https://github.com/d0ugal/mosquitto-exporter/issues/672)) ([f1309a1](https://github.com/d0ugal/mosquitto-exporter/commit/f1309a1abe54feabe4ce317f9ff3ef76611dd662))
+* Update module go.mongodb.org/mongo-driver/v2 to v2.10.2 ([#681](https://github.com/d0ugal/mosquitto-exporter/issues/681)) ([6cc98fc](https://github.com/d0ugal/mosquitto-exporter/commit/6cc98fc87709112eab206f890a1e288f1b7c4299))
+* Update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([#686](https://github.com/d0ugal/mosquitto-exporter/issues/686)) ([c111a63](https://github.com/d0ugal/mosquitto-exporter/commit/c111a63aefec83575e277ee3a215a5487374c17a))
+* Update module go.opentelemetry.io/proto/otlp to v1.12.0 ([#683](https://github.com/d0ugal/mosquitto-exporter/issues/683)) ([96dce51](https://github.com/d0ugal/mosquitto-exporter/commit/96dce517d84ee07540de316dc7c56fe028447343))
+* Update module golang.org/x/arch to v0.34.0 ([#684](https://github.com/d0ugal/mosquitto-exporter/issues/684)) ([5d2f144](https://github.com/d0ugal/mosquitto-exporter/commit/5d2f1447d9ee66f71c7b9d3cafb346d9fda328d1))
+* Update module golang.org/x/crypto to v0.61.0 ([#685](https://github.com/d0ugal/mosquitto-exporter/issues/685)) ([99a8788](https://github.com/d0ugal/mosquitto-exporter/commit/99a87887f8d202a41694c2e448813d583e793074))
+* Update module golang.org/x/net to v0.65.0 ([#687](https://github.com/d0ugal/mosquitto-exporter/issues/687)) ([0fe9e07](https://github.com/d0ugal/mosquitto-exporter/commit/0fe9e07f23b402c6e369f5154035607d0d0b414c))
+* Update module google.golang.org/grpc to v1.85.1 ([#679](https://github.com/d0ugal/mosquitto-exporter/issues/679)) ([1c34f00](https://github.com/d0ugal/mosquitto-exporter/commit/1c34f00327b2fa35cfb19149c087cf89246d9608))
+* Update module google.golang.org/grpc to v1.86.0 ([#689](https://github.com/d0ugal/mosquitto-exporter/issues/689)) ([fbdf79a](https://github.com/d0ugal/mosquitto-exporter/commit/fbdf79ae4fd779d345f69e978ff162221b72d941))
+
 ## [0.2.71](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.70...v0.2.71) (2026-12-08)
 
 
