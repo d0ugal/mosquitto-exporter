@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.73](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.72...v0.2.73) (2026-12-15)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([#691](https://github.com/d0ugal/mosquitto-exporter/issues/691)) ([dbfd531](https://github.com/d0ugal/mosquitto-exporter/commit/dbfd5318f8435b953994b847abda7f6d4bf05b41))
+* Update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([#693](https://github.com/d0ugal/mosquitto-exporter/issues/693)) ([a358ab2](https://github.com/d0ugal/mosquitto-exporter/commit/a358ab2fe2192d04da72105847d04d0d6cae8de1))
+* Update module github.com/klauspost/compress to v1.21.0 ([#694](https://github.com/d0ugal/mosquitto-exporter/issues/694)) ([45163b5](https://github.com/d0ugal/mosquitto-exporter/commit/45163b5bb701c0467db5c1a977f0bf263944a25f))
+
 ## [0.2.72](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.71...v0.2.72) (2026-12-11)
 
 
