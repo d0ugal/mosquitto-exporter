@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.74](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.73...v0.2.74) (2026-12-18)
+
+
+### Bug Fixes
+
+* Update module github.com/gabriel-vasile/mimetype to v1.4.17 ([#702](https://github.com/d0ugal/mosquitto-exporter/issues/702)) ([36f9c87](https://github.com/d0ugal/mosquitto-exporter/commit/36f9c872a553344fad199c4695461fb835fe41b1))
+* Update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([#700](https://github.com/d0ugal/mosquitto-exporter/issues/700)) ([d2755d3](https://github.com/d0ugal/mosquitto-exporter/commit/d2755d3ec32b4190308316527d067bfbad37d183))
+* Update module golang.org/x/crypto to v0.62.0 ([#695](https://github.com/d0ugal/mosquitto-exporter/issues/695)) ([8e7802a](https://github.com/d0ugal/mosquitto-exporter/commit/8e7802a335aca8ce5e293df76624f807e241b5d6))
+
 ## [0.2.73](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.72...v0.2.73) (2026-12-15)
 
 
