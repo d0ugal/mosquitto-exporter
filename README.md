@@ -379,6 +379,12 @@ scrape_configs:
     scrape_interval: 30s
 ```
 
+## Grafana Dashboard
+
+![Mosquitto Exporter dashboard](dashboards/mosquitto-exporter.png)
+
+An example dashboard is in [`dashboards/mosquitto-exporter.json`](dashboards/mosquitto-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable is filled in from your scrape configuration.
+
 ## Troubleshooting
 
 ### Connection Issues
