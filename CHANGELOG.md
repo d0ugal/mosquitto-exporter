@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.74](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.73...v0.2.74) (2026-12-22)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 6871568 ([#704](https://github.com/d0ugal/mosquitto-exporter/issues/704)) ([605ef3f](https://github.com/d0ugal/mosquitto-exporter/commit/605ef3fb23a259fcb1392f3ddf83142611f3a92f))
+* Update google.golang.org/genproto/googleapis/rpc digest to 6871568 ([#705](https://github.com/d0ugal/mosquitto-exporter/issues/705)) ([26e2cfa](https://github.com/d0ugal/mosquitto-exporter/commit/26e2cfaf75322b4a3677fcd24e949b29636e0f07))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.0 ([#706](https://github.com/d0ugal/mosquitto-exporter/issues/706)) ([5774245](https://github.com/d0ugal/mosquitto-exporter/commit/5774245ad4b993fb0c74756ed71e7d354273f4d9))
+* Update module github.com/gabriel-vasile/mimetype to v1.4.17 ([#702](https://github.com/d0ugal/mosquitto-exporter/issues/702)) ([36f9c87](https://github.com/d0ugal/mosquitto-exporter/commit/36f9c872a553344fad199c4695461fb835fe41b1))
+* Update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([#700](https://github.com/d0ugal/mosquitto-exporter/issues/700)) ([d2755d3](https://github.com/d0ugal/mosquitto-exporter/commit/d2755d3ec32b4190308316527d067bfbad37d183))
+* Update module github.com/quic-go/quic-go to v0.67.0 ([#703](https://github.com/d0ugal/mosquitto-exporter/issues/703)) ([15de4e7](https://github.com/d0ugal/mosquitto-exporter/commit/15de4e7381fe86b73e08f26f2212b4dd297b1fcf))
+* Update module golang.org/x/crypto to v0.62.0 ([#695](https://github.com/d0ugal/mosquitto-exporter/issues/695)) ([8e7802a](https://github.com/d0ugal/mosquitto-exporter/commit/8e7802a335aca8ce5e293df76624f807e241b5d6))
+
 ## [0.2.73](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.72...v0.2.73) (2026-12-15)
 
 
