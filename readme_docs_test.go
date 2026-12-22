@@ -17,6 +17,8 @@ func declaredMetrics(t *testing.T, root string) map[string]bool {
 	re := regexp.MustCompile(`\bName:\s+"(mosquitto_[a-z0-9_]*)"`)
 	names := map[string]bool{}
 
+	var files []string
+
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -30,23 +32,25 @@ func declaredMetrics(t *testing.T, root string) map[string]bool {
 			return nil
 		}
 
-		if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
-			return nil
-		}
-
-		src, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-
-		for _, m := range re.FindAllStringSubmatch(string(src), -1) {
-			names[m[1]] = true
+		if strings.HasSuffix(path, ".go") && !strings.HasSuffix(path, "_test.go") {
+			files = append(files, path)
 		}
 
 		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+
+	for _, path := range files {
+		src, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		for _, m := range re.FindAllStringSubmatch(string(src), -1) {
+			names[m[1]] = true
+		}
 	}
 
 	return names
