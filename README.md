@@ -186,24 +186,32 @@ The exporter subscribes to the Mosquitto `$SYS/#` topic hierarchy and exposes al
 - **Counters**: Monotonically increasing values (bytes sent/received, message totals, client totals)
 - **Gauges**: Point-in-time values (current connections, queue sizes, load averages)
 
+### Exporter Metrics
+
+These are exposed in addition to the broker metrics above.
+
+| Metric | Type | Labels | Description |
+| --- | --- | --- | --- |
+| `mosquitto_broker_connected` | gauge | - | Connection status to the Mosquitto broker (1 = connected, 0 = disconnected) |
+| `mosquitto_last_message_timestamp_seconds` | gauge | - | Unix timestamp of the last message received from the broker |
+| `mosquitto_broker_info` | gauge | `version` | Static info about the Mosquitto broker (value is always 1) |
+
+Counter metrics get a `_total` suffix, for example `$SYS/broker/bytes/received` is exposed as `broker_bytes_received_total`.
+
 ### Example Metrics
 
 ```prometheus
-# HELP broker_bytes_received Total bytes received by the broker
-# TYPE broker_bytes_received counter
-broker_bytes_received 1.05844426e+08
+# TYPE broker_bytes_received_total counter
+broker_bytes_received_total 1.05844426e+08
 
-# HELP broker_clients_connected Current number of connected clients
 # TYPE broker_clients_connected gauge
 broker_clients_connected 9
 
-# HELP broker_messages_received Total messages received since broker started
-# TYPE broker_messages_received counter
-broker_messages_received 2.456789e+06
+# TYPE broker_messages_received_total counter
+broker_messages_received_total 2.456789e+06
 
-# HELP broker_uptime Broker uptime in seconds
-# TYPE broker_uptime counter
-broker_uptime 86400
+# TYPE broker_uptime_total counter
+broker_uptime_total 86400
 ```
 
 ### Endpoints
