@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.75](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.74...v0.2.75) (2026-12-23)
+
+
+### Bug Fixes
+
+* Update module github.com/pandatix/go-abnf to v0.6.0 ([#709](https://github.com/d0ugal/mosquitto-exporter/issues/709)) ([028de2f](https://github.com/d0ugal/mosquitto-exporter/commit/028de2ff078506954c6d285bdc4521d1121c9497))
+
 ## [0.2.74](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.73...v0.2.74) (2026-12-22)
 
 
