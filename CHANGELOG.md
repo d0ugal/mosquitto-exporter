@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.76](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.75...v0.2.76) (2026-12-24)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.1 ([#714](https://github.com/d0ugal/mosquitto-exporter/issues/714)) ([8b62625](https://github.com/d0ugal/mosquitto-exporter/commit/8b62625ecec4b3ed8dca8d53071df2a19528d03f))
+* Update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([#712](https://github.com/d0ugal/mosquitto-exporter/issues/712)) ([c22910a](https://github.com/d0ugal/mosquitto-exporter/commit/c22910af43f91595abfe8fd406337a139037e665))
+* Update module github.com/prometheus/common to v0.75.0 ([#715](https://github.com/d0ugal/mosquitto-exporter/issues/715)) ([68d0171](https://github.com/d0ugal/mosquitto-exporter/commit/68d0171ed11a4912148c62fc887933f4f73840fa))
+
 ## [0.2.75](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.74...v0.2.75) (2026-12-23)
 
 
