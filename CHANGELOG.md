@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.77](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.76...v0.2.77) (2026-12-26)
+
+
+### Bug Fixes
+
+* Update module github.com/bytedance/gopkg to v0.2.0 ([#717](https://github.com/d0ugal/mosquitto-exporter/issues/717)) ([2576361](https://github.com/d0ugal/mosquitto-exporter/commit/25763616f1808a55b4cc9b376ab3902e88b68518))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.3 ([#716](https://github.com/d0ugal/mosquitto-exporter/issues/716)) ([5dd419c](https://github.com/d0ugal/mosquitto-exporter/commit/5dd419ca6f1bf06549a177c538062c519a8ac2e0))
+* Update module github.com/gin-gonic/gin to v1.13.0 ([#719](https://github.com/d0ugal/mosquitto-exporter/issues/719)) ([9b77b5c](https://github.com/d0ugal/mosquitto-exporter/commit/9b77b5c672a2f53d71cd8646fc632cd6d4946f44))
+
 ## [0.2.76](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.75...v0.2.76) (2026-12-24)
 
 
