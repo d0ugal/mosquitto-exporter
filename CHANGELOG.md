@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.78](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.77...v0.2.78) (2026-12-27)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.4 ([#720](https://github.com/d0ugal/mosquitto-exporter/issues/720)) ([ef2f36b](https://github.com/d0ugal/mosquitto-exporter/commit/ef2f36ba26bfaf6b083456e7f9075d4add632a84))
+
 ## [0.2.77](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.76...v0.2.77) (2026-12-26)
 
 
