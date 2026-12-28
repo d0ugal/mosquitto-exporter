@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.80](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.79...v0.2.80) (2026-12-28)
+
+
+### Bug Fixes
+
+* Update module github.com/d0ugal/promexporter to v1.14.79 ([#724](https://github.com/d0ugal/mosquitto-exporter/issues/724)) ([9379ef5](https://github.com/d0ugal/mosquitto-exporter/commit/9379ef5bad79cad0894cb96b057d4b34cc50c184))
+
 ## [0.2.79](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.78...v0.2.79) (2026-12-27)
 
 
