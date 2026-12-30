@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.82](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.81...v0.2.82) (2026-12-30)
+
+
+### Bug Fixes
+
+* Update module github.com/cloudwego/base64x to v0.1.8 ([#728](https://github.com/d0ugal/mosquitto-exporter/issues/728)) ([a06dbbd](https://github.com/d0ugal/mosquitto-exporter/commit/a06dbbd436953eaa90af9cbfae152df16632ad67))
+
 ## [0.2.81](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.80...v0.2.81) (2026-12-29)
 
 
