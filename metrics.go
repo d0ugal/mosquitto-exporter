@@ -29,8 +29,6 @@ var (
 		"$SYS/broker/publish/messages/sent":     "The total number of PUBLISH messages sent since the broker started.",
 		"$SYS/broker/publish/messages/dropped":  "The total number of PUBLISH messages that have been dropped due to inflight/queuing limits.",
 		"$SYS/broker/uptime":                    "The total number of seconds since the broker started.",
-		"$SYS/broker/clients/maximum":           "The maximum number of clients connected simultaneously since the broker started",
-		"$SYS/broker/clients/total":             "The total number of clients connected since the broker started.",
 	}
 )
 
