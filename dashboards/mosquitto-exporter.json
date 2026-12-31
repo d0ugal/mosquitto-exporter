@@ -800,7 +800,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "broker_clients_maximum_total{job=~\"$job\"}",
+          "expr": "broker_clients_maximum{job=~\"$job\"}",
           "legendFormat": "max since start",
           "range": true,
           "refId": "D"
