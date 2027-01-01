@@ -184,6 +184,7 @@ func (mc *MosquittoCollector) onConnectionLost(client mqtt.Client, err error) {
 
 	// Update connection status metric
 	mc.metrics.SetBrokerConnected(false)
+	mc.metrics.DropBrokerValues()
 
 	// Reconnection will be handled automatically by the MQTT client library
 	// or by our retry logic if needed
@@ -221,14 +222,16 @@ func (mc *MosquittoCollector) messageHandler(client mqtt.Client, msg mqtt.Messag
 
 // processCounterMetric processes a counter metric
 func (mc *MosquittoCollector) processCounterMetric(metricName, payload string) {
-	value := parseValue(payload)
-	mc.metrics.SetCounterValue(metricName, value)
+	if value, ok := parseValue(payload); ok && value >= 0 {
+		mc.metrics.SetCounterValue(metricName, value)
+	}
 }
 
 // processGaugeMetric processes a gauge metric
 func (mc *MosquittoCollector) processGaugeMetric(metricName, payload string) {
-	value := parseValue(payload)
-	mc.metrics.SetGaugeValue(metricName, value)
+	if value, ok := parseValue(payload); ok {
+		mc.metrics.SetGaugeValue(metricName, value)
+	}
 }
 
 // parseTopic converts an MQTT topic to a Prometheus metric name
@@ -242,18 +245,19 @@ func parseTopic(topic string) string {
 	return name
 }
 
-// parseValue extracts a numeric value from a payload string
-func parseValue(payload string) float64 {
-	var validValue = regexp.MustCompile(`-?\d{1,}[.]\d{1,}|\d{1,}`)
-	// Get the first value in the string
-	strArray := validValue.FindAllString(payload, 1)
-	if len(strArray) > 0 {
-		// Parse to float
-		value, err := strconv.ParseFloat(strArray[0], 64)
-		if err == nil {
-			return value
-		}
+// validValue matches a number at the start of a payload, which may be followed
+// by a unit, as in "12 seconds".
+var validValue = regexp.MustCompile(`^\s*(-?\d+(\.\d+)?)`)
+
+// parseValue extracts a numeric value from a payload string. It reports false for
+// a payload that does not start with a number.
+func parseValue(payload string) (float64, bool) {
+	match := validValue.FindStringSubmatch(payload)
+	if match == nil {
+		return 0, false
 	}
 
-	return 0
+	value, err := strconv.ParseFloat(match[1], 64)
+
+	return value, err == nil
 }

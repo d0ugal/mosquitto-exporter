@@ -316,7 +316,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max(broker_uptime_total{job=~\"$job\"})",
+          "expr": "max(broker_uptime_seconds_total{job=~\"$job\"})",
           "legendFormat": "",
           "range": true,
           "refId": "A"
@@ -1841,7 +1841,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "broker_messages_stored{job=~\"$job\"}",
+          "expr": "broker_store_messages_count{job=~\"$job\"}",
           "legendFormat": "messages stored",
           "range": true,
           "refId": "B"

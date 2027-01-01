@@ -2,6 +2,8 @@ package main
 
 import (
 	"errors"
+	"math"
+	"sync/atomic"
 
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -36,12 +38,13 @@ func (c *MosquittoCounter) Collect(ch chan<- prometheus.Metric) {
 	ch <- prometheus.MustNewConstMetric(
 		c.Desc,
 		prometheus.CounterValue,
-		c.value,
+		math.Float64frombits(c.value.Load()),
 	)
 }
 
+// counter is written by the MQTT client and read by scrapes.
 type counter struct {
-	value float64
+	value atomic.Uint64 // float64 bits
 }
 
 func (c *counter) Set(v float64) {
@@ -49,5 +52,5 @@ func (c *counter) Set(v float64) {
 		panic(errors.New("counter cannot decrease in value"))
 	}
 
-	c.value = v
+	c.value.Store(math.Float64bits(v))
 }
