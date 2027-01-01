@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.0](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.82...v1.0.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* broker_uptime_total is now broker_uptime_seconds_total, broker_messages_stored is removed (use broker_store_messages_count), and broker metrics are absent while the broker is disconnected.
+* the exporter refuses to start if TLS is configured with a plaintext endpoint, or if a TLS boolean is neither true nor false.
+* broker_clients_maximum_total is now broker_clients_maximum, and both metrics have the gauge type.
+
+### Bug Fixes
+
+* drop stale broker values and parse payloads correctly ([ef8cd75](https://github.com/d0ugal/mosquitto-exporter/commit/ef8cd75db80c8f44d1d9ed09b6b890c26ce4a7fc))
+* export client total and maximum as gauges ([26ace9b](https://github.com/d0ugal/mosquitto-exporter/commit/26ace9bef47f1a57b8dc8bb4e259a415555592bc))
+* never send credentials in plaintext when TLS is configured ([479fddd](https://github.com/d0ugal/mosquitto-exporter/commit/479fddd8242768bdf00bff919e7f0aa95a9b2123))
+* Update module github.com/d0ugal/promexporter to v1.14.81 ([#737](https://github.com/d0ugal/mosquitto-exporter/issues/737)) ([dcefab7](https://github.com/d0ugal/mosquitto-exporter/commit/dcefab79646c613a7fe3bb8928316ea8a818875e))
+* Update module github.com/gin-contrib/sse to v1.3.0 ([#730](https://github.com/d0ugal/mosquitto-exporter/issues/730)) ([c39bbf3](https://github.com/d0ugal/mosquitto-exporter/commit/c39bbf360e5c8bc830e35ccf4a3b0baaf5e8935e))
+
 ## [0.2.82](https://github.com/d0ugal/mosquitto-exporter/compare/v0.2.81...v0.2.82) (2026-12-30)
 
 
