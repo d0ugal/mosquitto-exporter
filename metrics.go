@@ -15,6 +15,7 @@ var (
 		"$SYS/broker/timestamp":        "The timestamp at which this particular build of the broker was made. Static.",
 		"$SYS/broker/clients/active":   "deprecated in favour of $SYS/broker/clients/connected",
 		"$SYS/broker/clients/inactive": "deprecated in favour of $SYS/broker/clients/disconnected",
+		"$SYS/broker/messages/stored":  "deprecated in favour of $SYS/broker/store/messages/count",
 	}
 
 	// counterKeyMetrics lists topics that should be treated as counters
@@ -40,6 +41,7 @@ type MosquittoMetrics struct {
 	brokerConnectionUp   prometheus.Gauge
 	lastMessageTimestamp prometheus.Gauge
 	brokerInfo           *prometheus.GaugeVec
+	described            map[string]bool // metrics already listed in the web UI
 	mu                   sync.RWMutex
 }
 
@@ -78,6 +80,7 @@ func NewMosquittoMetrics() *MosquittoMetrics {
 		brokerConnectionUp:   brokerConnectionUp,
 		lastMessageTimestamp: lastMessageTimestamp,
 		brokerInfo:           brokerInfo,
+		described:            make(map[string]bool),
 	}
 }
 
@@ -118,8 +121,7 @@ func (mm *MosquittoMetrics) GetOrCreateCounter(topic, help string) *MosquittoCou
 	mm.counterMetrics[topic] = counter
 	mm.registry.GetRegistry().MustRegister(counter)
 
-	// Add metric info for web UI
-	mm.registry.AddMetricInfo(topic, help, []string{})
+	mm.describe(topic, help)
 
 	return counter
 }
@@ -142,10 +144,36 @@ func (mm *MosquittoMetrics) GetOrCreateGauge(topic, help string) prometheus.Gaug
 	mm.gaugeMetrics[topic] = gauge
 	mm.registry.GetRegistry().MustRegister(gauge)
 
-	// Add metric info for web UI
-	mm.registry.AddMetricInfo(topic, help, []string{})
+	mm.describe(topic, help)
 
 	return gauge
+}
+
+// describe lists a metric in the web UI, once however often it is recreated.
+func (mm *MosquittoMetrics) describe(name, help string) {
+	if !mm.described[name] {
+		mm.registry.AddMetricInfo(name, help, []string{})
+		mm.described[name] = true
+	}
+}
+
+// DropBrokerValues removes everything read from the broker, so that it is not
+// reported as current while there is no connection to read it from.
+func (mm *MosquittoMetrics) DropBrokerValues() {
+	mm.mu.Lock()
+	defer mm.mu.Unlock()
+
+	for _, counter := range mm.counterMetrics {
+		mm.registry.GetRegistry().Unregister(counter)
+	}
+
+	for _, gauge := range mm.gaugeMetrics {
+		mm.registry.GetRegistry().Unregister(gauge)
+	}
+
+	clear(mm.counterMetrics)
+	clear(mm.gaugeMetrics)
+	mm.brokerInfo.Reset()
 }
 
 // SetCounterValue sets the value of a counter metric
@@ -157,6 +185,11 @@ func (mm *MosquittoMetrics) SetCounterValue(topic string, value float64) {
 
 	// Add _total suffix to counter names following Prometheus naming conventions
 	metricName := topic
+	// Uptime is the one counter whose topic does not name its unit
+	if metricName == "broker_uptime" {
+		metricName = "broker_uptime_seconds"
+	}
+
 	if !strings.HasSuffix(metricName, "_total") {
 		metricName = metricName + "_total"
 	}

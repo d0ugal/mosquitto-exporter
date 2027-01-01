@@ -210,8 +210,8 @@ broker_clients_connected 9
 # TYPE broker_messages_received_total counter
 broker_messages_received_total 2.456789e+06
 
-# TYPE broker_uptime_total counter
-broker_uptime_total 86400
+# TYPE broker_uptime_seconds_total counter
+broker_uptime_seconds_total 86400
 ```
 
 ### Endpoints
