@@ -38,7 +38,7 @@ func (mc *MosquittoCollector) Start(ctx context.Context) {
 	mc.ctx, mc.cancel = context.WithCancel(ctx)
 
 	slog.Info("Starting Mosquitto collector",
-		"broker", mc.config.Mosquitto.BrokerEndpoint,
+		"broker", mc.config.redactedEndpoint(),
 		"client_id", mc.config.Mosquitto.ClientID,
 		"tls_enabled", mc.config.Mosquitto.TLS.Enabled,
 	)
@@ -115,7 +115,7 @@ func (mc *MosquittoCollector) connectToBroker() {
 
 				slog.Error("Failed to connect to broker", "error", token.Error())
 			} else {
-				slog.Warn("Timeout connecting to broker", "endpoint", mc.config.Mosquitto.BrokerEndpoint)
+				slog.Warn("Timeout connecting to broker", "endpoint", mc.config.redactedEndpoint())
 			}
 
 			time.Sleep(5 * time.Second)
@@ -153,18 +153,12 @@ func (mc *MosquittoCollector) configureTLS(opts *mqtt.ClientOptions) error {
 		slog.Warn("TLS certificate verification is disabled; this should only be used for testing")
 	}
 
-	// Warn if endpoint doesn't use TLS scheme
-	endpoint := mc.config.Mosquitto.BrokerEndpoint
-	if !strings.HasPrefix(endpoint, "ssl://") && !strings.HasPrefix(endpoint, "tls://") {
-		slog.Warn("TLS configured but endpoint doesn't use ssl:// or tls:// scheme", "endpoint", endpoint)
-	}
-
 	return nil
 }
 
 // onConnect is called when successfully connected to the broker
 func (mc *MosquittoCollector) onConnect(client mqtt.Client) {
-	slog.Info("Connected to MQTT broker", "broker", mc.config.Mosquitto.BrokerEndpoint)
+	slog.Info("Connected to MQTT broker", "broker", mc.config.redactedEndpoint())
 
 	// Update connection status metric
 	mc.metrics.SetBrokerConnected(true)
@@ -186,7 +180,7 @@ func (mc *MosquittoCollector) onConnect(client mqtt.Client) {
 
 // onConnectionLost is called when connection to broker is lost
 func (mc *MosquittoCollector) onConnectionLost(client mqtt.Client, err error) {
-	slog.Error("Connection to MQTT broker lost", "error", err, "broker", mc.config.Mosquitto.BrokerEndpoint)
+	slog.Error("Connection to MQTT broker lost", "error", err, "broker", mc.config.redactedEndpoint())
 
 	// Update connection status metric
 	mc.metrics.SetBrokerConnected(false)
