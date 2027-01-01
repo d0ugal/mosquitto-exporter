@@ -2,8 +2,10 @@ package main
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
+	"strings"
 
 	"github.com/d0ugal/promexporter/config"
 	"gopkg.in/yaml.v3"
@@ -36,7 +38,7 @@ type TLSConfig struct {
 // GetDisplayConfig returns the configuration for display in the web UI
 func (c *MosquittoExporterConfig) GetDisplayConfig() map[string]interface{} {
 	cfg := c.BaseConfig.GetDisplayConfig()
-	cfg["Mosquitto Broker"] = c.Mosquitto.BrokerEndpoint
+	cfg["Mosquitto Broker"] = c.redactedEndpoint()
 	cfg["MQTT Username"] = c.Mosquitto.Username
 	cfg["MQTT Client ID"] = c.Mosquitto.ClientID
 
@@ -77,7 +79,37 @@ func LoadConfig(configPath string) (*MosquittoExporterConfig, error) {
 
 	setDefaults(&cfg)
 
+	if err := cfg.checkTLSEndpoint(); err != nil {
+		return nil, err
+	}
+
 	return &cfg, nil
+}
+
+// checkTLSEndpoint rejects TLS settings with a scheme the MQTT client connects
+// to in plaintext, which would send the password unencrypted.
+func (c *MosquittoExporterConfig) checkTLSEndpoint() error {
+	if !c.Mosquitto.TLS.Enabled {
+		return nil
+	}
+
+	scheme, _, _ := strings.Cut(c.Mosquitto.BrokerEndpoint, "://")
+	switch scheme {
+	case "ssl", "tls", "mqtts", "mqtt+ssl", "tcps", "wss":
+		return nil
+	}
+
+	return fmt.Errorf("TLS is configured but the broker endpoint is not encrypted: use ssl://, tls://, mqtts:// or wss://")
+}
+
+// redactedEndpoint is the broker endpoint with any password in it hidden.
+func (c *MosquittoExporterConfig) redactedEndpoint() string {
+	parsed, err := url.Parse(c.Mosquitto.BrokerEndpoint)
+	if err != nil {
+		return "[unreadable endpoint]"
+	}
+
+	return parsed.Redacted()
 }
 
 // applyMosquittoEnvVars applies Mosquitto-specific environment variables
@@ -104,9 +136,12 @@ func applyMosquittoEnvVars(cfg *MosquittoExporterConfig) error {
 
 	// Explicit enable TLS - support both new and legacy env var names
 	if tlsEnabled := getEnv("MOSQUITTO_TLS_ENABLED", "MQTT_TLS_ENABLED"); tlsEnabled != "" {
-		if val, err := strconv.ParseBool(tlsEnabled); err == nil {
-			cfg.Mosquitto.TLS.Enabled = val
+		val, err := strconv.ParseBool(tlsEnabled)
+		if err != nil {
+			return fmt.Errorf("MOSQUITTO_TLS_ENABLED %q is not true or false", tlsEnabled)
 		}
+
+		cfg.Mosquitto.TLS.Enabled = val
 	}
 
 	// TLS settings - support both new and legacy env var names
@@ -121,10 +156,13 @@ func applyMosquittoEnvVars(cfg *MosquittoExporterConfig) error {
 	}
 
 	if skipVerify := os.Getenv("MOSQUITTO_TLS_INSECURE_SKIP_VERIFY"); skipVerify != "" {
-		if val, err := strconv.ParseBool(skipVerify); err == nil {
-			cfg.Mosquitto.TLS.InsecureSkipVerify = val
-			cfg.Mosquitto.TLS.Enabled = true
+		val, err := strconv.ParseBool(skipVerify)
+		if err != nil {
+			return fmt.Errorf("MOSQUITTO_TLS_INSECURE_SKIP_VERIFY %q is not true or false", skipVerify)
 		}
+
+		cfg.Mosquitto.TLS.InsecureSkipVerify = val
+		cfg.Mosquitto.TLS.Enabled = cfg.Mosquitto.TLS.Enabled || val
 	}
 
 	// Server bind address - legacy BIND_ADDRESS support

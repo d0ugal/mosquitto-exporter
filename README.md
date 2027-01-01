@@ -137,7 +137,7 @@ See [config.yaml.example](config.yaml.example) for a complete configuration exam
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `MOSQUITTO_BROKER_ENDPOINT` | MQTT broker endpoint | `tcp://127.0.0.1:1883` |
+| `MOSQUITTO_BROKER_ENDPOINT` | MQTT broker endpoint (`ssl://`, `tls://`, `mqtts://` or `wss://` for TLS) | `tcp://127.0.0.1:1883` |
 | `MOSQUITTO_USERNAME` | MQTT username | - |
 | `MOSQUITTO_PASSWORD` | MQTT password | - |
 | `MOSQUITTO_CLIENT_ID` | MQTT client ID | Auto-generated |

@@ -62,7 +62,7 @@ func main() {
 
 	slog.Info("Starting Mosquitto Exporter",
 		"version", versionString(),
-		"broker", cfg.Mosquitto.BrokerEndpoint,
+		"broker", cfg.redactedEndpoint(),
 		"bind_address", fmt.Sprintf("%s:%d", cfg.Server.Host, cfg.Server.Port),
 	)
 
